@@ -12,7 +12,6 @@ import sys
 from pathlib import Path
 
 import streamlit as st
-from streamlit_cookies_controller import CookieController
 
 # Ensure the project root is importable when Streamlit runs this file directly.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -29,15 +28,11 @@ st.set_page_config(
 
 load_css()
 
-controller = CookieController()
+
 
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
 
-cookie_login = controller.get("talent_sphere_logged_in")
-
-if cookie_login == "true":
-    st.session_state.logged_in = True
 
 logged_in = st.session_state.logged_in
 
@@ -74,7 +69,6 @@ if not logged_in:
 
         if st.button("Log in", use_container_width=True):
             if email == "admin@gmail.com" and password == "admin123":
-                controller.set("talent_sphere_logged_in", "true")
                 st.session_state.logged_in = True
                 st.rerun()
             else:
